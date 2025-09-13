@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>五大商店總花費</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .store-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .store-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 10px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .final-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>五大商店總花費計算器</h1>
+
+    <div class="store-container">
+        <div class="store-title">玉璧商店</div>
+        <div class="item">
+            <label for="repItem1Quantity">戶口名簿：</label>
+            <input type="number" id="repItem1Quantity" value="0">
+        </div>
+    </div>
+
+    <div class="store-container">
+        <div class="store-title">聯盟商店</div>
+        <div class="item">
+            <label for="facItem1Quantity">地契：</label>
+            <input type="number" id="facItem1Quantity" value="0">
+        </div>
+    </div>
+    
+    <div class="store-container">
+        <div class="store-title">演武商店</div>
+        <div class="item">
+            <label for="allItem1Quantity">虎紋木：</label>
+            <input type="number" id="allItem1Quantity" value="0">
+        </div>
+    </div>
+    
+    <div class="store-container">
+        <div class="store-title">泰山商店</div>
+        <div class="item">
+            <label for="blackItem1Quantity">尋訪拜帖：</label>
+            <input type="number" id="blackItem1Quantity" value="0">
+        </div>
+    </div>
+    
+    <div class="store-container">
+        <div class="store-title">佳賞商店</div>
+        <div class="item">
+            <label for="vipItem1Quantity">自選資源卡：</label>
+            <input type="number" id="vipItem1Quantity" value="0">
+        </div>
+    </div>
+    
+    <hr>
+    <h3>總花費</h3>
+    <div id="allTotalResult" style="text-align: left; max-width: 300px; margin: 0 auto;"></div>
+    <button onclick="calculateAllTotal()">計算全部總花費</button>
+
+    <script>
+        function calculateAllTotal() {
+            // 在這裡設定每個商店商品的單價
+            const repItemPrice = 6; 
+            const facItemPrice = 5; 
+            const allItemPrice = 50; 
+            const blackItemPrice = 200; 
+            const vipItemPrice = 1000; 
+            
+            // 從每個商店的輸入框取得你購買的數量
+            const repItemQuantity = document.getElementById("repItem1Quantity").value;
+            const facItemQuantity = document.getElementById("facItem1Quantity").value;
+            const allItemQuantity = document.getElementById("allItem1Quantity").value;
+            const blackItemQuantity = document.getElementById("blackItem1Quantity").value;
+            const vipItemQuantity = document.getElementById("vipItem1Quantity").value;
+            
+            // 計算每個商店的總花費
+            const repCost = repItemPrice * repItemQuantity;
+            const facCost = facItemPrice * facItemQuantity;
+            const allCost = allItemPrice * allItemQuantity;
+            const blackCost = blackItemPrice * blackItemQuantity;
+            const vipCost = vipItemPrice * vipItemQuantity;
+            
+            // 這裡用新的格式顯示，每個項目獨立一行
+            const allTotal = `玉璧：${repCost}
+貢獻：${facCost}
+演武壁：${allCost}
+禮器：${blackCost}
+文明佳賞：${vipCost}`;
+            
+            // 將結果顯示在網頁上，並用 <br> 標籤換行
+            document.getElementById("allTotalResult").innerHTML = allTotal.replace(/\n/g, '<br>');
+        }
+    </script>
+
+</body>
+</html>
